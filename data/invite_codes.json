@@ -1,0 +1,5 @@
+[
+  {"_id":"invite_001","code":"ABC123","family_id":"family_001","created_by":"user_demo_001","expire_time":"2026-12-31T23:59:59.000Z","is_used":true,"create_time":"2026-02-01T08:00:00.000Z"},
+  {"_id":"invite_002","code":"DEF456","family_id":"family_002","created_by":"user_demo_004","expire_time":"2026-12-31T23:59:59.000Z","is_used":true,"create_time":"2026-03-15T10:00:00.000Z"},
+  {"_id":"invite_003","code":"FAM888","family_id":"family_001","created_by":"user_demo_001","expire_time":"2027-01-15T23:59:59.000Z","is_used":false,"create_time":"2026-06-10T08:00:00.000Z"}
+]

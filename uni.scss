@@ -1,0 +1,66 @@
+/* ==================== UniApp 全局 SCSS 变量 ==================== */
+
+/* 主题色 */
+$primary-color: #FF6B35;
+$primary-light: #FF8F65;
+$primary-dark: #E55A2B;
+$primary-bg: rgba(255, 107, 53, 0.08);
+
+/* 功能色 */
+$success-color: #07C160;
+$warning-color: #FFC300;
+$danger-color: #FA5151;
+$info-color: #10AEFF;
+
+/* 文字色 */
+$text-primary: #1A1A1A;
+$text-regular: #333333;
+$text-secondary: #666666;
+$text-placeholder: #999999;
+$text-disabled: #CCCCCC;
+
+/* 背景色 */
+$bg-primary: #F5F6FA;
+$bg-white: #FFFFFF;
+$bg-gray: #F8F9FB;
+$bg-divider: #F0F0F0;
+
+/* 边框色 */
+$border-color: #E8E8E8;
+$border-light: #F0F0F0;
+
+/* 字体大小 */
+$font-xs: 20rpx;
+$font-sm: 24rpx;
+$font-md: 28rpx;
+$font-lg: 32rpx;
+$font-xl: 36rpx;
+$font-xxl: 40rpx;
+$font-xxxl: 48rpx;
+
+/* 圆角 */
+$radius-sm: 8rpx;
+$radius-md: 12rpx;
+$radius-lg: 20rpx;
+$radius-xl: 24rpx;
+$radius-round: 50%;
+
+/* 间距 */
+$spacing-xs: 8rpx;
+$spacing-sm: 16rpx;
+$spacing-md: 24rpx;
+$spacing-lg: 32rpx;
+$spacing-xl: 40rpx;
+$spacing-xxl: 48rpx;
+
+/* 阴影 */
+$shadow-sm: 0 2rpx 8rpx rgba(0, 0, 0, 0.06);
+$shadow-md: 0 4rpx 16rpx rgba(0, 0, 0, 0.08);
+$shadow-lg: 0 8rpx 32rpx rgba(0, 0, 0, 0.12);
+
+/* uView 主题配置 */
+$u-primary: $primary-color;
+$u-success: $success-color;
+$u-warning: $warning-color;
+$u-error: $danger-color;
+$u-info: $info-color;

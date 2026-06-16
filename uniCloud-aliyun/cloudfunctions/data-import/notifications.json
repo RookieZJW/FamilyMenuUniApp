@@ -1,0 +1,7 @@
+[
+  {"_id":"notif_001","user_id":"user_demo_001","type":"pay_approval","title":"代付请求","content":"家庭成员小明请求您为订单20260601123000456代付¥58.00","related_id":"order_demo_001","is_read":false,"create_time":"2026-06-10T12:00:00.000Z"},
+  {"_id":"notif_002","user_id":"user_demo_001","type":"order_status","title":"订单已送达","content":"您的订单20260520183000123已送达，请确认收货","related_id":"order_demo_002","is_read":true,"create_time":"2026-05-20T19:00:00.000Z"},
+  {"_id":"notif_003","user_id":"user_demo_002","type":"system","title":"欢迎加入","content":"欢迎加入小明一家人！现在您可以和家人共享点餐啦","related_id":"","is_read":true,"create_time":"2026-02-10T09:00:00.000Z"},
+  {"_id":"notif_004","user_id":"user_demo_004","type":"pay_approval","title":"代付请求","content":"家庭成员烹饪爱好者请求您为订单20260605190000789代付¥35.00","related_id":"order_demo_007","is_read":false,"create_time":"2026-06-05T19:00:00.000Z"},
+  {"_id":"notif_005","user_id":"user_demo_001","type":"system","title":"新功能上线","content":"家庭菜单新增「上门做菜」服务，星级大厨到家为您烹饪！","related_id":"","is_read":false,"create_time":"2026-06-01T08:00:00.000Z"}
+]

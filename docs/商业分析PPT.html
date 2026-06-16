@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>家庭菜单 · 商业分析PPT</title>
+		<style>
+			:root {
+				--pri: #FF6B35;
+				--priL: #FF8A5C;
+				--bg: #0D1117;
+				--card: #161B22;
+				--border: #30363D;
+				--text: #E6EDF3;
+				--sub: #8B949E;
+				--grn: #3FB950;
+				--blu: #58A6FF;
+				--purp: #BC8CFF;
+				--yel: #D29922;
+				--red: #F85149;
+			}
+
+			* {
+				margin: 0;
+				padding: 0;
+				box-sizing: border-box
+			}
+
+			body {
+				font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+				background: #000;
+				color: var(--text);
+				overflow: hidden;
+				user-select: none
+			}
+
+			.deck {
+				width: 100vw;
+				height: 100vh;
+				position: relative
+			}
+
+			.slide {
+				position: absolute;
+				inset: 0;
+				display: flex;
+				flex-direction: column;
+				align-items: center;
+				justify-content: center;
+				opacity: 0;
+				transform: scale(.96);
+				transition: all .5s cubic-bezier(.4, 0, .2, 1);
+				pointer-events: none;
+				padding: 6vh 8vw;
+				background: var(--bg)
+			}
+
+			.slide.on {
+				opacity: 1;
+				transform: scale(1);
+				pointer-events: auto;
+				z-index: 10
+			}
+
+			.slide-num {
+				position: absolute;
+				bottom: 2vh;
+				right: 3vw;
+				font-size: 12px;
+				color: var(--sub);
+				letter-spacing: 2px
+			}
+
+			.dots {
+				position: fixed;
+				bottom: 2vh;
+				left: 50%;
+				transform: translateX(-50%);
+				display: flex;
+				gap: 8px;
+				z-index: 999
+			}
+
+			.dot {
+				width: 8px;
+				height: 8px;
+				border-radius: 50%;
+				background: rgba(255, 255, 255, .15);
+				cursor: pointer;
+				transition: .3s
+			}
+
+			.dot.on {
+				background: var(--pri);
+				width: 24px;
+				border-radius: 4px
+			}
+
+			h1 {
+				font-size: clamp(28px, 4vw, 44px);
+				font-weight: 800;
+				color: var(--text);
+				margin-bottom: 1vh
+			}
+
+			h2 {
+				font-size: clamp(14px, 2vw, 20px);
+				color: var(--sub);
+				font-weight: 400;
+				margin-bottom: 3vh
+			}
+
+			h3 {
+				font-size: 18px;
+				font-weight: 700;
+				color: var(--text);
+				margin-bottom: 8px
+			}
+
+			p,
+			li {
+				font-size: clamp(12px, 1.5vw, 15px);
+				color: var(--sub);
+				line-height: 1.7
+			}
+
+			.card {
+				background: var(--card);
+				border: 1px solid var(--border);
+				border-radius: 16px;
+				padding: clamp(12px, 2vh, 24px) clamp(14px, 2vw, 24px);
+				transition: .3s
+			}
+
+			.card:hover {
+				transform: translateY(-3px);
+				border-color: var(--pri);
+				box-shadow: 0 8px 32px rgba(255, 107, 53, .1)
+			}
+
+			.grid {
+				display: grid;
+				gap: 16px;
+				width: 100%;
+				max-width: 1200px
+			}
+
+			.g2 {
+				grid-template-columns: 1fr 1fr
+			}
+
+			.g3 {
+				grid-template-columns: 1fr 1fr 1fr
+			}
+
+			.g4 {
+				grid-template-columns: 1fr 1fr 1fr 1fr
+			}
+
+			.accent {
+				color: var(--pri);
+				font-weight: 700
+			}
+
+			.big {
+				font-size: clamp(32px, 5vw, 56px);
+				font-weight: 900;
+				color: var(--pri);
+				line-height: 1
+			}
+
+			.stat-label {
+				font-size: 13px;
+				color: var(--sub);
+				margin-top: 4px
+			}
+
+			table {
+				width: 100%;
+				border-collapse: collapse;
+				font-size: clamp(13px, 1.5vw, 16px)
+			}
+
+			td,
+			th {
+				padding: 8px 12px;
+				border-bottom: 1px solid var(--border);
+				text-align: left
+			}
+
+			th {
+				color: var(--pri);
+				font-weight: 600;
+				background: rgba(255, 107, 53, .06)
+			}
+
+			.badge {
+				display: inline-flex;
+				padding: 2px 10px;
+				border-radius: 10px;
+				font-size: 11px;
+				font-weight: 600
+			}
+
+			.badge-grn {
+				background: rgba(63, 185, 80, .15);
+				color: var(--grn)
+			}
+
+			.badge-red {
+				background: rgba(248, 81, 73, .15);
+				color: var(--red)
+			}
+
+			.badge-blu {
+				background: rgba(88, 166, 255, .15);
+				color: var(--blu)
+			}
+
+			.cover-left {
+				background: linear-gradient(135deg, var(--pri), #E55A2B)
+			}
+
+			.cover-right {
+				background: var(--bg)
+			}
+
+			.flex-row {
+				display: flex;
+				gap: 16px;
+				width: 100%;
+				max-width: 1200px;
+				flex-wrap: wrap
+			}
+
+			.flex-1 {
+				flex: 1;
+				min-width: 200px
+			}
+
+			.bar {
+				height: 8px;
+				border-radius: 4px;
+				background: linear-gradient(90deg, var(--pri), var(--priL));
+				margin: 4px 0;
+				transition: width 1.2s ease-out
+			}
+
+			.timeline-dot {
+				width: 14px;
+				height: 14px;
+				border-radius: 50%;
+				background: var(--pri);
+				position: absolute;
+				left: -7px;
+				top: 4px
+			}
+
+			.timeline-item {
+				border-left: 2px solid var(--border);
+				padding-left: 24px;
+				position: relative;
+				margin-bottom: 16px
+			}
+		
+#bg-c{position:fixed;inset:0;z-index:0;pointer-events:none}
+#prog{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--pri),var(--priL));z-index:9999;transition:width .35s}
+.deck{z-index:1}
+.card{transition:all .35s cubic-bezier(.25,.46,.45,.94)}
+.card:hover{transform:translateY(-5px);border-color:var(--pri);box-shadow:0 12px 40px rgba(255,107,53,.15)}
+.slide{transition:all .55s cubic-bezier(.25,.46,.45,.94)}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes slideLeft{from{opacity:0;transform:translateX(-60px)}to{opacity:1;transform:translateX(0)}}
+@keyframes slideRight{from{opacity:0;transform:translateX(60px)}to{opacity:1;transform:translateX(0)}}
+@keyframes popIn{0%{opacity:0;transform:scale(.8)}60%{transform:scale(1.04)}100%{opacity:1;transform:scale(1)}}
+@keyframes barGrow{from{width:0!important}}
+@keyframes floatEmoji{0%,100%{transform:translateY(0)}50%{transform:translateY(-15px)}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,107,53,.4)}50%{box-shadow:0 0 0 10px rgba(255,107,53,0)}}
+.slide.on h1{animation:fadeUp .6s ease-out}
+.slide.on h2{animation:fadeUp .6s ease-out .15s both}
+.slide.on .card:nth-child(1){animation:popIn .5s ease-out .1s both}
+.slide.on .card:nth-child(2){animation:popIn .5s ease-out .2s both}
+.slide.on .card:nth-child(3){animation:popIn .5s ease-out .3s both}
+.slide.on .card:nth-child(4){animation:popIn .5s ease-out .4s both}
+.slide.on .card:nth-child(5){animation:popIn .5s ease-out .5s both}
+.slide.on .card:nth-child(6){animation:popIn .5s ease-out .6s both}
+.slide.on .bar{animation:barGrow 1s ease-out .3s both}
+.slide.on .big{animation:popIn .7s ease-out}
+.slide.on .ti:nth-child(1){animation:fadeUp .5s ease-out .1s both}
+.slide.on .ti:nth-child(2){animation:fadeUp .5s ease-out .25s both}
+.slide.on .ti:nth-child(3){animation:fadeUp .5s ease-out .4s both}
+.slide.on .ti:nth-child(4){animation:fadeUp .5s ease-out .55s both}
+.slide.on .ti:nth-child(5){animation:fadeUp .5s ease-out .7s both}
+.dot.on{animation:pulse 2s infinite}
+#hint{animation:fadeIn 1s ease-out 2s both}
+</style>
+	</head>
+	<body>
+<canvas id="bg-c"></canvas><div id="prog"></div>
+		<div class="deck" id="deck"></div>
+		<div class="dots" id="dots"></div>
+		<script>
+			const SLIDES = [
+				// 01 - COVER
+				`<div style="display:flex;width:100%;height:100%">
+<div class="cover-left" style="flex:35;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:6vw">
+<div style="font-size:clamp(36px,7vw,80px);font-weight:900;color:#fff;text-shadow:0 4px 24px rgba(0,0,0,.3)">家庭菜单</div>
+<div style="font-size:clamp(14px,2vw,22px);color:rgba(255,255,255,.7);margin-top:1vh;letter-spacing:4px">FAMILY MENU</div>
+<div style="width:60px;height:3px;background:#fff;margin:2vh 0"></div>
+<div style="font-size:clamp(13px,1.5vw,18px);color:rgba(255,255,255,.6)">一站式家庭餐饮服务平台</div>
+</div>
+<div class="cover-right" style="flex:65;display:flex;flex-direction:column;justify-content:center;padding:6vw">
+<div style="font-size:clamp(24px,4vw,48px);font-weight:900;color:var(--pri)">商业分析</div>
+<div style="font-size:clamp(16px,2.5vw,28px);color:var(--text);margin-top:1vh">与融资计划书</div>
+<div style="margin-top:4vh;font-size:14px;color:var(--sub)">基于 UniApp + uniCloud 阿里云跨平台架构<br>2026年6月 · V1.0</div>
+<div style="display:flex;gap:12px;margin-top:3vh;font-size:28px">🥬🍱👨‍🍳🦞🍜🍰</div>
+</div></div>`,
+
+				// 02 - EXECUTIVE SUMMARY
+				`<h1>📌 执行摘要</h1>
+<h2>家庭菜单 — 重新定义中国家庭的餐饮消费方式</h2>
+<div class="grid g3">
+<div class="card"><div style="font-size:28px;margin-bottom:8px">🎯</div><h3>项目定位</h3><p>首个整合食材配送+成品菜配送+上门做菜的<span class="accent">一站式</span>家庭餐饮平台，覆盖"自己做→别人做→来家里做"全场景</p></div>
+<div class="card"><div style="font-size:28px;margin-bottom:8px">📊</div><h3>市场机会</h3><p>家庭餐饮市场规模超<span class="accent">2.5万亿</span>，双职工家庭占比60%+，三大市场交叉蓝海待开发</p></div>
+<div class="card"><div style="font-size:28px;margin-bottom:8px">💡</div><h3>核心创新</h3><p>独创<span class="accent">家庭共享订单+家长代付</span>机制，构建社交粘性壁垒，用户迁移成本极高</p></div>
+<div class="card"><div style="font-size:28px;margin-bottom:8px">💰</div><h3>商业模式</h3><p>佣金60%(食材12-15%/成品18-22%/上门15-20%)<br>配送费分成18%+会员12%+广告7%+增值3%，第<span class="accent">18月</span>盈亏平衡</p></div>
+<div class="card"><div style="font-size:28px;margin-bottom:8px">🏗️</div><h3>技术架构</h3><p>UniApp Vue3 + uniCloud Serverless + MongoDB，<span class="accent">42+</span>API接口，H5+小程序双端</p></div>
+<div class="card"><div style="font-size:28px;margin-bottom:8px">💸</div><h3>融资需求</h3><p>种子轮<span class="accent">500万元</span>，产品打磨(30%)+市场拓展(30%)+运营(20%)+储备(20%)</p></div>
+</div>`,
+
+				// 03 - MARKET SIZE
+				`<h1>🏪 市场全景</h1>
+<h2>中国家庭餐饮服务市场 — 三大赛道交叉蓝海 · TAM≈1.2万亿</h2>
+<div class="grid g4">
+<div class="card" style="text-align:center"><div class="big">1.8万亿</div><div class="stat-label">餐饮外卖市场 · +12%</div><div class="bar" style="width:90%;margin-top:12px"></div></div>
+<div class="card" style="text-align:center"><div class="big">6,500亿</div><div class="stat-label">生鲜食材配送 · 年增长20%</div><div class="bar" style="width:65%;margin-top:12px"></div></div>
+<div class="card" style="text-align:center"><div class="big">1,200亿</div><div class="stat-label">上门私厨服务 · 年增长35%</div><div class="bar" style="width:30%;margin-top:12px;background:linear-gradient(90deg,var(--purp),var(--blu))"></div></div>
+<div class="card" style="text-align:center"><div class="big">4.9亿</div><div class="stat-label">中国家庭总数 · 双职工>60%</div><div class="bar" style="width:80%;margin-top:12px;background:linear-gradient(90deg,var(--grn),var(--blu))"></div></div>
+</div>
+<div style="margin-top:3vh;width:100%;max-width:1200px"><table>
+<tr><th>细分市场</th><th>2025规模(亿)</th><th>年增长</th><th>关联度</th><th>市场特征</th></tr>
+<tr><td>餐饮外卖</td><td>18,000</td><td>12%</td><td>🔴高</td><td>成熟市场，巨头垄断，但缺少家庭场景功能</td></tr>
+<tr><td>食材配送</td><td>6,500</td><td>20%</td><td>🔴高</td><td>高增长，自营为主，缺少第三方聚合平台</td></tr>
+<tr><td>上门私厨</td><td>1,200</td><td>35%</td><td>🔴高</td><td>蓝海市场，线下撮合为主，缺少标准化平台</td></tr>
+<tr><td>预制菜</td><td>5,000</td><td>25%</td><td>🟡中</td><td>供应当中，可作为成品菜供应链上游</td></tr>
+<tr><td>社区团购</td><td>3,800</td><td>15%</td><td>🟡中</td><td>渠道协同，可复用团长网络获客</td></tr>
+</table></div>`,
+
+				// 04 - PAIN POINTS
+				`<h1>😣 用户痛点分析</h1>
+<h2>现代家庭餐饮消费的五大核心痛点 — 每个痛点都是一个百亿级市场机会</h2>
+<div style="width:100%;max-width:1200px;display:flex;flex-direction:column;gap:12px">
+<div class="card flex-row"><span style="font-size:32px">⏰</span><div class="flex-1"><h3>时间匮乏</h3><p>双职工家庭工作日几乎没有时间采购和烹饪，<span class="accent">60%的家庭每周做饭≤3次</span>，平均每天花在外卖上的时间超1小时</p></div><span class="badge badge-red">痛点等级 P0</span></div>
+<div class="card flex-row"><span style="font-size:32px">🔪</span><div class="flex-1"><h3>技能欠缺</h3><p>90后/00后年轻家庭烹饪技能普遍不足，<span class="accent">超过55%的年轻人</span>表示需要看菜谱才能做饭，"想吃好的但不会做"成为普遍矛盾</p></div><span class="badge badge-red">痛点等级 P0</span></div>
+<div class="card flex-row"><span style="font-size:32px">👴</span><div class="flex-1"><h3>老人用餐难</h3><p>中国<span class="accent">3亿+</span>老年人口中大量独居老人面临采购不便、做饭困难，子女远程无法有效解决父母的日常饮食问题</p></div><span class="badge badge-red">痛点等级 P1</span></div>
+<div class="card flex-row"><span style="font-size:32px">👶</span><div class="flex-1"><h3>孩子饮食管理</h3><p>家长无法管理孩子独自在家时的饮食消费，缺乏审批和预算控制手段，孩子容易选择<span class="accent">不健康的快餐外卖</span></p></div><span class="badge badge-blu">痛点等级 P1</span></div>
+<div class="card flex-row"><span style="font-size:32px">🏠</span><div class="flex-1"><h3>聚餐服务缺失</h3><p>家庭聚餐从计划到上桌平均耗时<span class="accent">4小时+</span>（采购1h+备菜1.5h+烹饪1.5h+清理0.5h），缺乏一站式解决方案</p></div><span class="badge badge-blu">痛点等级 P2</span></div>
+</div>`,
+
+				// 05 - SOLUTION THREE TYPES
+				`<h1>💡 解决方案：三合一服务模式</h1>
+<h2>一个平台覆盖家庭餐饮消费全场景 — 从"自己做"到"来家里做"</h2>
+<div class="grid g3">
+<div class="card" style="text-align:center;border-top:3px solid var(--grn)"><div style="font-size:52px;margin:12px 0">🥬</div><h3>食材配送</h3><div style="font-size:11px;color:var(--grn);margin:4px 0">蔬菜 | 肉类 | 海鲜 | 水果 | 调料</div><p style="margin-top:12px">新鲜食材直送到家<br>产地直供 · 当日采摘<br>50+种食材 · 30-60分钟达<br>配送费 ¥0-10</p><span class="badge badge-grn">食材配送</span></div>
+<div class="card" style="text-align:center;border-top:3px solid var(--pri)"><div style="font-size:52px;margin:12px 0">🍱</div><h3>成品菜配送</h3><div style="font-size:11px;color:var(--pri);margin:4px 0">川菜 | 粤菜 | 湘菜 | 日料 | 烘焙</div><p style="margin-top:12px">美味佳肴即时送达<br>品牌商家标准化出品<br>70+道菜品 · 20-45分钟达<br>即热即食 · 零烹饪门槛</p><span class="badge" style="background:rgba(255,107,53,.15);color:var(--pri)">成品菜配送</span></div>
+<div class="card" style="text-align:center;border-top:3px solid var(--purp)"><div style="font-size:52px;margin:12px 0">👨‍🍳</div><h3>上门做菜</h3><div style="font-size:11px;color:var(--purp);margin:4px 0">家宴 | 儿童餐 | 素食 | 定制</div><p style="margin-top:12px">星级大厨亲临家中<br>携带食材 · 现场烹饪<br>套餐 ¥188-488 · 含清洁<br>提前2-24小时预约</p><span class="badge" style="background:rgba(188,140,255,.15);color:var(--purp)">上门做菜</span></div>
+</div>`,
+
+				// 06 - CORE VALUES
+				`<h1>⭐ 核心价值主张</h1>
+<h2>六大差异化优势构建竞争壁垒</h2>
+<div class="grid g3">
+<div class="card"><div style="font-size:36px">🎯</div><h3>全场景覆盖</h3><p>食材+成品+上门三合一，一个平台满足所有家庭餐饮场景，无需切换多个App</p></div>
+<div class="card"><div style="font-size:36px">👨‍👩‍👧‍👦</div><h3>家庭共享</h3><p>家庭成员订单互相可见，打破信息孤岛，一人使用→全家绑定，迁移成本极高</p></div>
+<div class="card"><div style="font-size:36px">💳</div><h3>家长代付</h3><p>孩子自主点餐→家长审批支付，培养自主决策能力+保障财务控制权=双赢</p></div>
+<div class="card"><div style="font-size:36px">🏪</div><h3>精选商家</h3><p>12家品质商家深度合作，8大菜系覆盖，品质优于数量，商家质量可控</p></div>
+<div class="card"><div style="font-size:36px">📱</div><h3>跨平台</h3><p>H5浏览器+微信小程序双端覆盖，无需下载安装即开即用，覆盖全部用户场景</p></div>
+<div class="card"><div style="font-size:36px">🔒</div><h3>安全可靠</h3><p>商家资质审核+食材溯源+食品安全责任险+用户评价淘汰机制</p></div>
+</div>`,
+
+				// 07 - USER PERSONAS
+				`<h1>👤 目标用户画像</h1>
+<h2>四大核心用户群体 · 精准需求匹配 · 高价值市场切入</h2>
+<div class="grid g4">
+<div class="card" style="text-align:center"><div style="font-size:40px">👩‍💼</div><h3>职场妈妈·张女士</h3><div style="font-size:11px;color:var(--pri);margin:4px 0">高频 · 品质导向</div><p>35岁·互联网PM<br>家庭月收3.5万·一线城市<br>7点到家来不及做饭<br>周末想家人吃好但没时间<br>愿意为品质付10-20%溢价</p></div>
+<div class="card" style="text-align:center"><div style="font-size:40px">💑</div><h3>95后新婚夫妇</h3><div style="font-size:11px;color:var(--blu);margin:4px 0">中频 · 体验导向</div><p>28岁&26岁·新婚无子女<br>程序员+设计师·月收2.8万<br>不会做饭·外卖已吃腻<br>纪念日预约上门私厨</p></div>
+<div class="card" style="text-align:center"><div style="font-size:40px">👵</div><h3>退休独居老人</h3><div style="font-size:11px;color:var(--purp);margin:4px 0">低频 · 性价比导向</div><p>68岁 · 陈奶奶<br>月收入8000元<br>腿脚不便采购困难<br>子女远程下单<br>社区团长协助</p></div>
+<div class="card" style="text-align:center"><div style="font-size:40px">👦</div><h3>青少年·小明</h3><div style="font-size:11px;color:var(--grn);margin:4px 0">低频 · 便捷导向</div><p>15岁 · 初中生<br>放学后独自在家<br>需解决晚餐<br>点单需家长审批<br>代付场景核心用户</p></div>
+</div>`,
+
+				// 08 - PRODUCT MATRIX
+				`<h1>🧩 产品功能矩阵</h1>
+<h2>15个页面 · 5个组件 · 42+API接口 · 完整功能体系</h2>
+<div class="grid g4">
+${['🔐 登录注册|JWT认证','🏪 商家浏览|12家精选','🔍 智能搜索|全局搜索','🛒 购物车|多商家分组',
+'📋 订单管理|8种状态','💳 支付系统|家长代付','👨‍👩‍👧‍👦 家庭管理|邀请码','📍 地址管理|多地址',
+'⭐ 评价系统|五星评分','🔔 消息通知|未读角标','📦 服务筛选|3种类型','🎨 自定义UI|品牌导航',
+'📱 H5+小程序|双端覆盖','☁️ Serverless|免运维','🗄️ MongoDB|15集合','🔒 JWT认证|SHA256']
+.map(f=>{const[x,y]=f.split('|');return `<div class="card" style="text-align:center;padding:16px"><div style="font-size:24px;margin-bottom:4px">${x.split(' ')[0]}</div><h3 style="font-size:14px">${x.split(' ')[1]}</h3><p style="font-size:11px">${y}</p></div>`}).join('')}
+</div>`,
+
+				// 09 - MERCHANT ECOSYSTEM
+				`<h1>🏪 商家生态 · 12家精选</h1>
+<h2>8大菜系全覆盖 · 品质精选模式构建竞争壁垒</h2>
+<div style="width:100%;max-width:1200px"><table>
+<tr><th></th><th>商家</th><th>菜系</th><th>评分</th><th>支持服务</th><th>配送费</th><th>月销量</th></tr>
+<tr><td>1</td><td>🌶️ 川味轩</td><td>川菜</td><td>⭐4.8</td><td>食材/成品/上门</td><td>¥5</td><td>12,580+</td></tr>
+<tr><td>2</td><td>🍵 粤味坊</td><td>粤菜</td><td>⭐4.6</td><td>食材/成品</td><td>¥3</td><td>9,820+</td></tr>
+<tr><td>3</td><td>🔥 湘味馆</td><td>湘菜</td><td>⭐4.5</td><td>成品/上门</td><td>¥6</td><td>7,650+</td></tr>
+<tr><td>4</td><td>🥬 鲜蔬食材站</td><td>生鲜</td><td>⭐4.7</td><td>食材</td><td>免费</td><td>25,600+</td></tr>
+<tr><td>5</td><td>👨‍🍳 私厨到家</td><td>私厨</td><td>⭐4.9</td><td>上门</td><td>¥30</td><td>3,280+</td></tr>
+<tr><td>6</td><td>🍣 日料一番</td><td>日料</td><td>⭐4.7</td><td>食材/成品</td><td>¥8</td><td>6,540+</td></tr>
+<tr><td>7</td><td>🏮 鲁味居</td><td>鲁菜</td><td>⭐4.4</td><td>食材/成品/上门</td><td>¥4</td><td>4,320+</td></tr>
+<tr><td>8</td><td>🍰 甜心烘焙坊</td><td>烘焙</td><td>⭐4.9</td><td>成品</td><td>免费</td><td>18,900+</td></tr>
+<tr><td>9</td><td>🏯 苏味馆</td><td>苏菜</td><td>⭐4.5</td><td>食材/成品</td><td>¥5</td><td>3,890+</td></tr>
+<tr><td>10</td><td>🥩 烤肉工坊</td><td>烧烤</td><td>⭐4.3</td><td>食材/成品</td><td>¥7</td><td>11,200+</td></tr>
+<tr><td>11</td><td>🍜 面点王</td><td>面食</td><td>⭐4.6</td><td>成品</td><td>¥2</td><td>34,500+</td></tr>
+<tr><td>12</td><td>🦞 海鲜大咖</td><td>海鲜</td><td>⭐4.8</td><td>食材/成品/上门</td><td>¥10</td><td>8,760+</td></tr>
+</table></div>`,
+
+				// 10 - DISH DATA
+				`<h1>🍽️ 菜品体系</h1>
+<h2>89道精选菜品 · 50个分类 · 8大菜系 · 价格带¥3-488</h2>
+<div class="grid g4" style="margin-bottom:2vh">
+<div class="card" style="text-align:center"><div class="big">89</div><div class="stat-label">道精选菜品</div></div>
+<div class="card" style="text-align:center"><div class="big">50</div><div class="stat-label">个菜品分类</div></div>
+<div class="card" style="text-align:center"><div class="big">8</div><div class="stat-label">大菜系覆盖</div></div>
+<div class="card" style="text-align:center"><div class="big">¥3-488</div><div class="stat-label">灵活价格区间</div></div>
+</div>
+<div style="width:100%;max-width:1200px"><table>
+<tr><th>品类</th><th>数量</th><th>价格</th><th>代表菜品</th></tr>
+<tr><td>川菜系列</td><td>12道</td><td>¥8-58</td><td>水煮鱼 · 回锅肉 · 辣子鸡 · 麻婆豆腐 · 担担面</td></tr>
+<tr><td>粤菜系列</td><td>10道</td><td>¥8-42</td><td>蜜汁叉烧 · 广式烧鸭 · 虾饺 · 煲仔饭 · 流沙包</td></tr>
+<tr><td>生鲜食材</td><td>12道</td><td>¥3-45</td><td>有机青菜 · 五花肉 · 鸡胸肉 · 基围虾 · 土鸡蛋 · 鲈鱼</td></tr>
+<tr><td>家宴私厨</td><td>8道</td><td>¥58-488</td><td>家宴A/B/C套餐 · 私房红烧肉 · 清蒸鲈鱼</td></tr>
+<tr><td>日料系列</td><td>6道</td><td>¥28-72</td><td>三文鱼刺身 · 经典握寿司 · 烤鳗鱼 · 豚骨拉面</td></tr>
+<tr><td>烘焙甜点</td><td>8道</td><td>¥10-128</td><td>草莓奶油蛋糕 · 提拉米苏 · 北海道吐司 · 珍珠奶茶</td></tr>
+<tr><td>烧烤/面食/海鲜等</td><td>33道</td><td>¥10-128</td><td>秘制牛排 · 兰州拉面 · 麻辣小龙虾 · 清蒸大闸蟹等</td></tr>
+</table></div>`,
+
+				// 11 - FAMILY SHARING
+				`<h1>👨‍👩‍👧‍👦 家庭共享 · 核心差异化功能</h1>
+<h2>从"一个人点外卖"到"一家人协同用餐"的范式升级</h2>
+<div class="flex-row">
+${['🏠 创建家庭|任意用户创建\n自动成为家长','🔗 生成邀请码|6位字母数字\n7天有效期','👥 成员加入|凭码加入\n默认孩子角色','👑 角色管理|家长/孩子\n权限分明','📋 订单共享|家庭成员订单\n互相可见','💳 家长代付|孩子下单\n家长审批支付']
+.map((s,i)=>{const[x,y]=s.split('|');return `<div class="card flex-1" style="text-align:center"><div style="font-size:36px">${x.split(' ')[0]}</div><h3>${x.split(' ').slice(1).join(' ')}</h3><p>${y}</p>${i<5?'<div style="font-size:20px;color:var(--pri);position:absolute;right:-16px;top:50%">→</div>':''}</div>`}).join('')}
+</div>
+<div class="card" style="margin-top:2vh;text-align:center;background:rgba(255,107,53,.05);border-color:var(--pri)">
+<p><span class="accent">核心竞争力</span>：一人使用→全家绑定，用户迁移成本极高，形成自然社交裂变效应</p></div>`,
+
+				// 12 - PARENT PAY FLOW
+				`<h1>💳 家长代付流程</h1>
+<h2>培养孩子自主决策 + 保障家长财务控制 = 双赢设计</h2>
+<div class="flex-row">
+${['👶 孩子\n选择商品\n提交订单','🔔 系统\n标记待代付\n通知家长','👀 家长\n审核订单\n查看详情','💳 家长\n确认支付\n完成代付','✅ 订单\n状态更新\n通知双方']
+.map(t=>`<div class="card flex-1" style="text-align:center"><p style="font-size:13px;white-space:pre-line">${t}</p></div>`).join('<div style="font-size:24px;color:var(--pri);display:flex;align-items:center">▶</div>')}
+</div>
+<div class="card" style="margin-top:3vh;text-align:center;background:rgba(63,185,80,.05);border-color:var(--grn)">
+<p>🔒 <span style="color:var(--grn);font-weight:700">安全机制</span>：每次代付需家长确认 | ⏱️ 实时通知推送 | 📊 消费记录可追溯 | 👨‍👩‍👧‍👦 仅家庭成员可见</p></div>`,
+
+				// 13 - USER JOURNEY
+				`<h1>🗺️ 用户旅程地图</h1>
+<h2>从发现到评价的完整用户生命周期</h2>
+<div style="width:100%;max-width:1200px"><table>
+<tr><th>阶段</th><th>发现</th><th>注册</th><th>浏览</th><th>下单</th><th>支付</th><th>收货</th><th>评价</th></tr>
+<tr><td>行为</td><td>朋友推荐<br>微信搜索</td><td>手机号<br>快速注册</td><td>按菜系<br>服务筛选</td><td>加购→<br>确认订单</td><td>在线支付<br>/家长代付</td><td>确认<br>收货</td><td>评价<br>分享</td></tr>
+<tr><td>触点</td><td>小程序/社群</td><td>登录页</td><td>首页/商家</td><td>购物车</td><td>支付弹窗</td><td>订单详情</td><td>评价页</td></tr>
+<tr><td>情绪</td><td>😊 好奇</td><td>🤔 谨慎</td><td>😃 愉悦</td><td>😐 决策</td><td>😌 安心</td><td>😍 满意</td><td>😄 分享</td></tr>
+<tr><td>机会</td><td>社交裂变</td><td>演示账号</td><td>智能推荐</td><td>一键下单</td><td>实时通知</td><td>物流追踪</td><td>积分奖励</td></tr>
+</table></div>`,
+
+				// 14 - COMPETITIVE
+				`<h1>⚔️ 竞品对比分析</h1>
+<h2>不与巨头拼数量 — 用家庭场景深度功能建立差异化护城河</h2>
+<div style="width:100%;max-width:1200px"><table>
+<tr><th>功能维度</th><th style="background:rgba(255,107,53,.15)">🏆 家庭菜单</th><th>美团外卖</th><th>饿了么</th><th>叮咚买菜</th><th>盒马鲜生</th></tr>
+<tr><td>食材配送</td><td style="color:var(--grn)">✅ 50+种</td><td>❌</td><td>❌</td><td style="color:var(--grn)">✅ 自营</td><td style="color:var(--grn)">✅</td></tr>
+<tr><td>成品菜配送</td><td style="color:var(--grn)">✅ 70+道</td><td style="color:var(--grn)">✅ 百万SKU</td><td style="color:var(--grn)">✅ 百万SKU</td><td>❌</td><td style="color:var(--grn)">✅ 熟食</td></tr>
+<tr><td>上门做菜</td><td style="color:var(--pri);font-weight:700">✅ 独家</td><td>❌</td><td>❌</td><td>❌</td><td>❌</td></tr>
+<tr><td>家庭共享订单</td><td style="color:var(--pri);font-weight:700">✅ 独家</td><td>❌</td><td>❌</td><td>❌</td><td>❌</td></tr>
+<tr><td>家长代付</td><td style="color:var(--pri);font-weight:700">✅ 独家</td><td>❌</td><td>❌</td><td>❌</td><td>❌</td></tr>
+<tr><td>精选商家模式</td><td style="color:var(--grn)">✅ 12家精选</td><td>✅ 百万级</td><td>✅ 百万级</td><td>❌ 自营</td><td>✅ 混合</td></tr>
+<tr><td>H5免下载使用</td><td style="color:var(--grn)">✅</td><td>需App</td><td>需App</td><td>需App</td><td>需App</td></tr>
+</table></div>`,
+
+				// 15 - SWOT
+				`<h1>📊 SWOT 分析</h1>
+<h2>全面评估内外部战略环境</h2>
+<div class="grid g2">
+<div class="card" style="border-left:4px solid var(--grn)"><h3 style="color:var(--grn)">💪 优势 Strengths</h3><ul><li>三合一服务模式独特性 — 市场唯一</li><li>家庭共享+代付的社交粘性壁垒</li><li>轻资产Serverless架构 — 低成本高弹性</li><li>精选品质商家深度合作</li><li>跨平台(H5+小程序)全覆盖</li></ul></div>
+<div class="card" style="border-left:4px solid var(--red)"><h3 style="color:var(--red)">⚡ 劣势 Weaknesses</h3><ul><li>品牌知名度低 — 需前期市场投入</li><li>资金规模有限 — vs 巨头资本优势</li><li>商家数量少(12家) — 品类广度受限</li><li>配送依赖第三方 — 时效不可控</li></ul></div>
+<div class="card" style="border-left:4px solid var(--blu)"><h3 style="color:var(--blu)">🚀 机会 Opportunities</h3><ul><li>家庭餐饮市场年增长>15%</li><li>消费升级+品质化趋势明显</li><li>微信小程序生态成熟(5亿DAU)</li><li>养老/家庭友好政策红利</li><li>"在家吃好"消费心智已养成</li></ul></div>
+<div class="card" style="border-left:4px solid var(--yel)"><h3 style="color:var(--yel)">⚠️ 威胁 Threats</h3><ul><li>巨头可能进入家庭餐饮细分赛道</li><li>食品安全监管趋严 — 合规成本增加</li><li>配送成本波动影响利润</li><li>经济下行影响高端消费需求</li></ul></div>
+</div>`,
+
+				// 16 - BUSINESS MODEL
+				`<h1>📐 商业模式画布</h1>
+<h2>清晰的收入结构与成本控制</h2>
+<div class="grid g2">
+<div class="card"><h3>💰 收入来源 (5条线)</h3><div style="margin-top:12px">
+<div style="display:flex;justify-content:space-between;margin:8px 0"><span>平台佣金</span><span class="accent">60%</span></div><div class="bar" style="width:60%"></div>
+<div style="display:flex;justify-content:space-between;margin:8px 0"><span>配送费分成</span><span style="color:var(--blu);font-weight:700">18%</span></div><div class="bar" style="width:18%;background:linear-gradient(90deg,var(--blu),var(--purp))"></div>
+<div style="display:flex;justify-content:space-between;margin:8px 0"><span>会员订阅</span><span style="color:var(--purp);font-weight:700">12%</span></div><div class="bar" style="width:12%;background:linear-gradient(90deg,var(--purp),var(--grn))"></div>
+<div style="display:flex;justify-content:space-between;margin:8px 0"><span>广告推广</span><span style="color:var(--grn);font-weight:700">7%</span></div>
+<div style="display:flex;justify-content:space-between;margin:8px 0"><span>增值服务</span><span style="color:var(--yel);font-weight:700">3%</span></div>
+</div></div>
+<div class="card"><h3>📊 成本结构</h3><p style="margin-top:12px">
+技术研发与运维 <span class="accent">30%</span><br>
+市场推广与获客 <span class="accent">25%</span><br>
+运营与客服 <span class="accent">15%</span><br>
+配送补贴 <span class="accent">10%</span><br>
+行政与管理 <span class="accent">10%</span><br>
+支付与其他 <span class="accent">10%</span>
+</p></div>
+</div>
+<div class="card" style="margin-top:2vh;text-align:center;background:rgba(63,185,80,.05)"><p>
+💰 <span style="color:var(--grn);font-weight:700">单位经济模型</span>：单均收入¥11.15 | 单均毛利¥8.26 | 毛利率 <span class="accent">74%</span> | 第18月盈亏平衡
+</p></div>`,
+
+				// 17 - FINANCIAL
+				`<h1>💰 三年财务预测</h1>
+<h2>基于保守估计的用户增长模型 · 第18月盈亏平衡 · 3年净利润率74%</h2>
+<div style="width:100%;max-width:1200px"><table>
+<tr><th>指标</th><th>第1年</th><th>第2年</th><th>第3年</th><th>说明</th></tr>
+<tr><td>累计注册用户</td><td>5万</td><td>30万</td><td>100万</td><td>自然增长+付费推广</td></tr>
+<tr><td>月活跃用户(MAU)</td><td>1.5万</td><td>12万</td><td>45万</td><td>留存率>35%</td></tr>
+<tr><td>月均订单量</td><td>3,000</td><td>36,000</td><td>180,000</td><td>复购率>60%</td></tr>
+<tr><td>平均客单价</td><td>¥55</td><td>¥60</td><td>¥65</td><td>消费升级趋势</td></tr>
+<tr><td>年GMV</td><td>¥1,980万</td><td>¥2.59亿</td><td>¥14.04亿</td><td>含配送费</td></tr>
+<tr><td style="color:var(--pri)">💰 年总收入</td><td style="color:var(--pri)">¥290万</td><td style="color:var(--pri)">¥4,470万</td><td style="color:var(--pri)">¥2.55亿</td><td>佣金+分成+会员+广告</td></tr>
+<tr><td>年总成本</td><td>¥465万</td><td>¥1,950万</td><td>¥6,600万</td><td>技术+推广+运营+行政</td></tr>
+<tr><td style="color:var(--grn);font-weight:700">📈 净利润</td><td style="color:var(--red)">-¥175万</td><td style="color:var(--grn);font-weight:700">+¥2,520万</td><td style="color:var(--grn);font-weight:700;font-size:16px">+¥1.89亿</td><td>第18月单月盈利</td></tr>
+<tr><td style="color:var(--grn)">净利润率</td><td>-</td><td style="color:var(--grn)">56%</td><td style="color:var(--grn);font-weight:700">74%</td><td>规模效应+高毛利</td></tr>
+</table></div>`,
+
+				// 18 - UNIT ECONOMICS
+				`<h1>📊 单位经济模型</h1>
+<h2>以成品菜配送平均订单¥65为例 — 健康的高毛利商业模式</h2>
+<div class="grid g2">
+<div style="display:flex;flex-direction:column;gap:16px;justify-content:center">
+<div class="card" style="text-align:center"><div class="big">¥11.15</div><div class="stat-label">平台单均收入</div></div>
+<div class="card" style="text-align:center"><div class="big" style="color:var(--grn)">¥8.26</div><div class="stat-label">平台单均毛利</div></div>
+<div class="card" style="text-align:center"><div class="big" style="color:var(--blu)">74%</div><div class="stat-label">毛利率</div></div>
+</div>
+<div><table>
+<tr><th>项目</th><th>金额(¥)</th><th>说明</th></tr>
+<tr><td>用户支付金额</td><td>65.00</td><td>商品55+配送5+其他5</td></tr>
+<tr><td style="color:var(--grn)">+ 平台佣金收入</td><td style="color:var(--grn)">9.90</td><td>商品金额×18%</td></tr>
+<tr><td style="color:var(--grn)">+ 配送费分成</td><td style="color:var(--grn)">1.25</td><td>配送费×25%</td></tr>
+<tr><td style="color:var(--pri)">= 单均收入</td><td style="color:var(--pri);font-weight:700">11.15</td><td></td></tr>
+<tr><td style="color:var(--red)">- 支付手续费</td><td style="color:var(--red)">0.39</td><td>交易额×0.6%</td></tr>
+<tr><td style="color:var(--red)">- 客服运营摊销</td><td style="color:var(--red)">1.50</td><td></td></tr>
+<tr><td style="color:var(--red)">- 技术摊销</td><td style="color:var(--red)">1.00</td><td>Serverless按量付费</td></tr>
+<tr><td style="color:var(--grn);font-weight:700">= 单均毛利</td><td style="color:var(--grn);font-weight:700;font-size:18px">8.26</td><td>毛利率 74%</td></tr>
+</table></div>
+</div>`,
+
+				// 19 - TECHNICAL ARCHITECTURE
+				`<h1>🏗️ 技术架构</h1>
+<h2>UniApp Vue3 · uniCloud Serverless · MongoDB · 42+API · 15数据集合</h2>
+<div style="width:100%;max-width:1200px;display:flex;flex-direction:column;gap:12px">
+<div class="card flex-row"><span style="font-size:28px">🖥️</span><div class="flex-1"><h3>客户端层</h3><p>UniApp Vue3 + Vite4 + Vuex4 + SCSS · H5浏览器 + 微信小程序双端 · 自定义NavBar(32px) + 动画TabBar · 15页面 + 5组件</p></div></div>
+<div class="card flex-row"><span style="font-size:28px">☁️</span><div class="flex-1"><h3>API调用层</h3><p>统一入口 api/index.js → callCloudFunction · 自动注入JWT Token → family-menu-api路由 · 42+ action统一管理</p></div></div>
+<div class="card flex-row"><span style="font-size:28px">⚡</span><div class="flex-1"><h3>云函数层</h3><p>family-menu-api: 42+ action路由分发 · common: JWT签发/验证+SHA256密码+工具集 · DB Proxy延迟初始化兼容本地调试</p></div></div>
+<div class="card flex-row"><span style="font-size:28px">🗄️</span><div class="flex-1"><h3>数据层</h3><p>MongoDB(阿里云uniCloud) · 15个集合 · phone/order_no等唯一索引 · 外键关联体系 · 数据导入云函数一键初始化</p></div></div>
+</div>`,
+
+				// 20 - MILESTONES
+				`<h1>🚀 发展里程碑</h1>
+<h2>四阶段路线图 · 从种子验证到全国扩张</h2>
+<div style="width:100%;max-width:1000px">
+${[
+['🎯 MVP验证期','第1-3月','核心功能开发 · H5+小程序上线 · 5-6家种子商家 · 单城市试点 · 1000名种子用户', 'var(--pri)'],
+['🔧 产品打磨期','第4-6月','家庭共享+代付上线 · UI全面优化 · 12商家+89菜品 · 评价体系 · 5000名用户', 'var(--blu)'],
+['🌍 城市拓展期','第7-12月','3-5城市拓展 · 会员体系 · 社区团长招募 · AI推荐 · 3万用户 · 月订单1.5万+', 'var(--purp)'],
+['📈 规模化增长','第13-24月','10+城市 · 增值服务 · 自建运力 · A轮融资 · 30万用户 · 月订单15万+ · 盈亏平衡', 'var(--grn)'],
+['💰 盈利扩张','第25-36月','20+城市 · 全面盈利 · B2B团餐 · 数据平台 · 100万用户 · 月订单50万+ · 净利率74%', 'var(--yel)'],
+].map((m,i)=>`<div class="timeline-item" style="border-left-color:${m[3]}">
+<div class="timeline-dot" style="background:${m[3]}"></div>
+<h3>${m[0]} <span style="font-size:12px;color:${m[3]};font-weight:400">${m[1]}</span></h3>
+<p>${m[2]}</p></div>`).join('')}
+</div>`,
+
+				// 21 - MARKETING 4P
+				`<h1>📣 营销策略 · 4P框架</h1>
+<div class="grid g2">
+<div class="card" style="border-top:3px solid var(--pri)"><span style="font-size:32px">📦</span><h3>Product 产品</h3><p>三合一服务全覆盖 · 12精选商家 · 89道菜品 · 家庭共享+代付特色功能 · 三级会员体系</p></div>
+<div class="card" style="border-top:3px solid var(--blu)"><span style="font-size:32px">💲</span><h3>Price 价格</h3><p>弹性佣金12-22% · 三级会员¥19.9-39.9/月 · 市场配送费定价 · 新用户首单立减 · 邀请双方得券</p></div>
+<div class="card" style="border-top:3px solid var(--purp)"><span style="font-size:32px">📍</span><h3>Place 渠道</h3><p>微信小程序搜索优化 · 社区团长地推网络 · H5浏览器直达 · 家庭邀请码社交裂变 · 物业合作</p></div>
+<div class="card" style="border-top:3px solid var(--grn)"><span style="font-size:32px">📢</span><h3>Promotion 推广</h3><p>朋友圈LBS精准投放 · 抖音小红书美食种草 · 社区微信群团购合作 · 种子用户口碑裂变 · KOL营销</p></div>
+</div>`,
+
+				// 22 - GROWTH FLYWHEEL
+				`<h1>🔄 用户增长飞轮</h1>
+<h2>优质供给→良好体验→自然裂变→规模效应</h2>
+<div style="display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:20px;width:100%;max-width:900px;padding:40px">
+${['🏪 优质商家','🍽️ 丰富菜品','😊 良好体验','👥 用户增长','🔗 家庭裂变','📋 更多订单','💰 商家增收'].map((t,i)=>
+`<div class="card" style="text-align:center;padding:20px 28px;position:relative"><div style="font-size:14px;font-weight:700">${t}</div>${i<6?`<div style="position:absolute;right:-20px;top:50%;transform:translateY(-50%);font-size:20px;color:var(--pri)">→</div>`:''}</div>`
+).join('')}
+</div>
+<div class="card" style="text-align:center;background:rgba(255,107,53,.05);border-color:var(--pri);margin-top:2vh">
+<p>飞轮效应：每增加一个家庭 → 带动全家成员注册 → 产生更多订单 → 吸引更多商家 → 更好的体验 → 更多家庭</p></div>`,
+
+				// 23 - WHY NOW
+				`<h1>⏰ 为什么是现在？</h1>
+<h2>天时 · 地利 · 人和 — 2026年是进入家庭餐饮赛道的最佳窗口期</h2>
+<div class="grid g4">
+<div class="card" style="text-align:center;border-top:3px solid var(--pri)"><div style="font-size:40px">📱</div><h3>技术基础成熟</h3><p>5G+移动支付+小程序生态<br>即时配送基础设施完善<br>Serverless降低创业门槛<br>AI推荐算法成熟</p></div>
+<div class="card" style="text-align:center;border-top:3px solid var(--blu)"><div style="font-size:40px">👥</div><h3>消费习惯已养成</h3><p>外卖/生鲜用户超6亿<br>"在家吃好"成为共识<br>品质消费意愿持续提升<br>为便利付费习惯形成</p></div>
+<div class="card" style="text-align:center;border-top:3px solid var(--purp)"><div style="font-size:40px">🏠</div><h3>家庭场景空白</h3><p>现有平台聚焦个人消费<br>缺乏家庭协同功能<br>一站式服务品类空缺<br>独居老人市场未开发</p></div>
+<div class="card" style="text-align:center;border-top:3px solid var(--grn)"><div style="font-size:40px">📈</div><h3>市场窗口期</h3><p>私厨/上门服务高速增长<br>巨头尚未布局家庭场景<br>先发优势窗口2-3年<br>政策红利持续释放</p></div>
+</div>`,
+
+				// 24 - RISK
+				`<h1>⚠️ 风险矩阵与应对</h1>
+<h2>六大风险类别 · 完整评估与应对策略</h2>
+<div style="width:100%;max-width:1200px"><table>
+<tr><th>风险类别</th><th>影响</th><th>概率</th><th>等级</th><th>应对策略</th></tr>
+<tr><td>🔴 食品安全事故</td><td>极高</td><td>低</td><td><span class="badge badge-red">高危</span></td><td>严格商家审核+食材溯源+每单保险+评价淘汰机制</td></tr>
+<tr><td>🟡 巨头入局竞争</td><td>高</td><td>中</td><td><span class="badge" style="background:rgba(210,153,34,.15);color:var(--yel)">中危</span></td><td>深耕差异化功能+社交粘性壁垒+品质精选+区域深耕</td></tr>
+<tr><td>🟡 资金链断裂</td><td>极高</td><td>中</td><td><span class="badge" style="background:rgba(210,153,34,.15);color:var(--yel)">中危</span></td><td>控制烧钱速度+第18月盈亏平衡+多元融资渠道</td></tr>
+<tr><td>🔵 系统技术故障</td><td>中</td><td>低</td><td><span class="badge badge-blu">低危</span></td><td>阿里云多可用区+自动扩容+监控告警+应急预案</td></tr>
+<tr><td>🔵 用户数据安全</td><td>高</td><td>低</td><td><span class="badge badge-blu">低危</span></td><td>全链路加密+JWT认证+权限管控+定期安全审计</td></tr>
+<tr><td>⚪ 政策合规变化</td><td>中</td><td>低</td><td><span class="badge" style="background:rgba(139,148,158,.15);color:var(--sub)">低危</span></td><td>密切关注政策动态+预留合规调整空间+法务支持</td></tr>
+</table></div>`,
+
+				// 25 - FUNDING
+				`<h1>💸 融资需求</h1>
+<h2>种子轮融资 500万元 · 18个月跑道 · 第18月达到盈亏平衡</h2>
+<div class="grid g2">
+<div><table>
+<tr><th>资金用途</th><th>金额(万)</th><th>占比</th></tr>
+<tr><td>🖥️ 产品研发</td><td>150</td><td>30%</td></tr>
+<tr><td>📢 市场拓展</td><td>150</td><td>30%</td></tr>
+<tr><td>📊 运营开支</td><td>100</td><td>20%</td></tr>
+<tr><td>💰 储备金</td><td>50</td><td>10%</td></tr>
+<tr><td>⚖️ 行政法务</td><td>50</td><td>10%</td></tr>
+<tr style="font-weight:700"><td>合计</td><td>500</td><td>100%</td></tr>
+</table></div>
+<div class="card"><h3>投资回报预期</h3>
+<p style="margin-top:12px">📈 <span class="accent">第2年</span>净利润 2,520万<br>
+💰 投资回报率 <span class="accent" style="color:var(--grn)">ROI > 500%</span><br>
+📊 <span class="accent">第3年</span>净利润率 74%<br>
+🏢 退出策略：<br>
+&nbsp;&nbsp;• A轮融资（第2年）<br>
+&nbsp;&nbsp;• 战略收购(Acqui-hire)<br>
+&nbsp;&nbsp;• 长期目标：独立IPO</p></div>
+</div>`,
+
+				// 26 - TEAM MEMBERS
+				`<h1>👥 团队成员及分工</h1>
+<h2>核心三人组 · 能力互补 · 协作高效</h2>
+<div class="grid g3">
+<div class="card" style="text-align:center;border-top:3px solid var(--pri)">
+<div style="font-size:40px;margin:12px 0">👨‍💼</div>
+<h3>陈薪洲</h3>
+<div style="font-size:11px;color:var(--pri);margin:4px 0">运营 & 市场负责人</div>
+<p style="font-size:12px;line-height:1.8;margin-top:8px">
+📊 市场分析与调研<br>
+📣 产品运营与市场推广<br>
+🏪 商家拓展与合作管理<br>
+👥 用户运营与客服管理<br>
+🎯 营销活动策划与执行
+</p></div>
+<div class="card" style="text-align:center;border-top:3px solid var(--blu)">
+<div style="font-size:40px;margin:12px 0">👨‍💻</div>
+<h3>张家威</h3>
+<div style="font-size:11px;color:var(--blu);margin:4px 0">技术 & 管理负责人</div>
+<p style="font-size:12px;line-height:1.8;margin-top:8px">
+🏗️ 技术架构设计与把控<br>
+💻 前后端全栈开发<br>
+🎯 项目方向整体把控<br>
+💰 融资对接与商务合作<br>
+👥 团队整体管理与协调
+</p></div>
+<div class="card" style="text-align:center;border-top:3px solid var(--purp)">
+<div style="font-size:40px;margin:12px 0">👦</div>
+<h3>衡岩林</h3>
+<div style="font-size:11px;color:var(--purp);margin:4px 0">技术 & 战略负责人</div>
+<p style="font-size:12px;line-height:1.8;margin-top:8px">
+📐 PPT制作与演示设计<br>
+☁️ 云服务与数据库管理<br>
+📈 整体战略规划制定<br>
+🔧 系统稳定性保障<br>
+🔄 技术迭代与优化升级
+</p></div>
+</div>
+<div class="card" style="margin-top:2vh;text-align:center;background:rgba(255,107,53,.05);border-color:var(--pri)">
+<p>✅ <span class="accent">能力互补</span>：技术+运营+管理三维覆盖 &nbsp;|&nbsp; ✅ <span class="accent">协作高效</span>：各司其职·紧密配合 &nbsp;|&nbsp; ✅ <span class="accent">目标一致</span>：打造一流家庭餐饮平台</p></div>`,
+
+				// 27 - TEAM PLAN
+				`<h1>👥 团队规划</h1>
+<h2>核心团队11人 · 扁平化组织 · 敏捷开发模式</h2>
+<div class="grid g2">
+<div><table>
+<tr><th>角色</th><th>人数</th><th>核心职责</th></tr>
+<tr><td>🎯 CEO/创始人</td><td>1</td><td>战略规划·融资·商务拓展</td></tr>
+<tr><td>💻 CTO</td><td>1</td><td>技术架构·产品开发·云服务</td></tr>
+<tr><td>📱 产品经理</td><td>1</td><td>产品规划·需求管理·UX</td></tr>
+<tr><td>🎨 前端工程师</td><td>2</td><td>UniApp Vue3·H5+小程序</td></tr>
+<tr><td>⚙️ 后端工程师</td><td>1</td><td>uniCloud·MongoDB·API</td></tr>
+<tr><td>📊 运营经理</td><td>1</td><td>商家管理·用户运营·活动</td></tr>
+<tr><td>📢 市场专员</td><td>2</td><td>线上推广·地推·内容营销</td></tr>
+<tr><td>📞 客服专员</td><td>2</td><td>用户咨询·订单跟进·投诉</td></tr>
+</table></div>
+<div class="card"><h3>团队优势</h3>
+<p style="margin-top:12px">
+✅ 技术+运营互补的团队结构<br>
+✅ UniApp全栈开发丰富经验<br>
+✅ uniCloud Serverless架构能力<br>
+✅ 餐饮O2O行业理解<br>
+✅ 敏捷开发 · 2周Sprint迭代<br>
+✅ 远程协作+线下办公混合模式<br>
+✅ 股权激励计划吸引优秀人才</p></div>
+</div>`,
+
+				// 28 - DISH STATS
+				`<h1>🍽️ 数据亮点总结</h1>
+<div class="grid g4" style="margin-bottom:3vh">
+<div class="card" style="text-align:center"><div class="big">15</div><div class="stat-label">前端页面</div></div>
+<div class="card" style="text-align:center"><div class="big">42+</div><div class="stat-label">API接口</div></div>
+<div class="card" style="text-align:center"><div class="big">15</div><div class="stat-label">数据集合</div></div>
+<div class="card" style="text-align:center"><div class="big">9,688</div><div class="stat-label">行代码</div></div>
+</div>
+<div class="grid g4">
+<div class="card" style="text-align:center"><div class="big">12</div><div class="stat-label">精选商家</div></div>
+<div class="card" style="text-align:center"><div class="big">89</div><div class="stat-label">道精选菜品</div></div>
+<div class="card" style="text-align:center"><div class="big">50</div><div class="stat-label">个分类</div></div>
+<div class="card" style="text-align:center"><div class="big">8</div><div class="stat-label">大菜系</div></div>
+</div>`,
+
+				// 29 - VISION
+				`<h1>🌍 创业愿景</h1>
+<h2>不止是一个App — 重新定义中国家庭的餐饮生活方式</h2>
+<div class="grid g3">
+<div class="card" style="text-align:center"><div style="font-size:40px">🏠</div><h3>社会价值</h3><p>让千万家庭"在家吃好"不再困难<br>解决独居老人用餐难题<br>培养青少年健康饮食习惯<br>减少食物浪费和碳排放<br>创造2,000+就业岗位</p></div>
+<div class="card" style="text-align:center"><div style="font-size:40px">🔮</div><h3>技术愿景</h3><p>家庭饮食消费数据平台<br>AI营养推荐系统<br>智能菜谱生成引擎<br>从"吃什么"到"怎么做"<br>全链路智能化服务</p></div>
+<div class="card" style="text-align:center"><div style="font-size:40px">🚀</div><h3>商业愿景</h3><p>家庭餐饮服务头部品牌<br>全国20+城市覆盖<br>年GMV超百亿<br>B2B企业团餐业务拓展<br>长期目标：独立IPO</p></div>
+</div>
+<div class="card" style="margin-top:2vh;text-align:center;background:rgba(255,107,53,.05);border-color:var(--pri)">
+<p style="font-size:16px">科技赋能家庭餐桌 · 让爱回家 · 回归<span class="accent">"家的味道"</span></p></div>`,
+
+				// 31 - SUMMARY
+				`<h1>📌 为什么投资家庭菜单？</h1>
+<div class="grid g3" style="margin-bottom:2vh">
+<div class="card" style="text-align:center;border-top:3px solid var(--pri)"><div class="big">1.2万亿</div><div class="stat-label">可触达市场 TAM</div><p style="margin-top:8px">外卖+食材+私厨三市场交叉蓝海</p></div>
+<div class="card" style="text-align:center;border-top:3px solid var(--grn)"><div class="big" style="color:var(--grn)">3合1</div><div class="stat-label">唯一全场景覆盖</div><p style="margin-top:8px">食材+成品+上门一站式服务</p></div>
+<div class="card" style="text-align:center;border-top:3px solid var(--blu)"><div class="big" style="color:var(--blu)">74%</div><div class="stat-label">第三年净利润率</div><p style="margin-top:8px">轻资产高毛利商业模式</p></div>
+</div>
+<div class="card" style="text-align:center;background:rgba(255,107,53,.05);border-color:var(--pri)">
+<p style="font-size:18px">在合适的<span class="accent">时间窗口</span>，用差异化的<span class="accent">产品定位</span>，<br>服务明确的<span class="accent">目标人群</span>，构建可持续的<span class="accent">商业模式</span>。</p></div>`,
+
+				// 31 - THANK YOU
+				`<div style="display:flex;width:100%;height:100%">
+<div style="flex:55;display:flex;flex-direction:column;justify-content:center;padding:4vw">
+<div style="font-size:clamp(40px,8vw,100px);font-weight:900;color:var(--text)">谢谢</div>
+<div style="font-size:clamp(16px,2vw,28px);color:var(--sub);margin-top:2vh;letter-spacing:4px">THANK YOU</div>
+<div style="width:50px;height:2px;background:var(--pri);margin:3vh 0"></div>
+<div style="font-size:14px;color:var(--sub)">📧 contact@familymenu.com<br>📱 微信小程序搜索「家庭菜单」<br>© 2026 家庭菜单项目组</div>
+</div>
+<div style="flex:45;background:linear-gradient(135deg,var(--pri),#E55A2B);display:flex;flex-direction:column;justify-content:center;align-items:center;color:#fff;padding:4vw">
+<div style="font-size:clamp(18px,2.5vw,36px);font-weight:700;text-align:center;line-height:1.6">LET'S BUILD<br>THE FUTURE OF<br>FAMILY DINING</div>
+<div style="display:flex;gap:12px;margin-top:4vh;font-size:28px;flex-wrap:wrap;justify-content:center">🥬🍱👨‍🍳🦞🍜🍰🥩🍣🍵🔥</div>
+</div></div>`
+			];
+
+			let current = 0;
+			const deck = document.getElementById('deck'),
+				dots = document.getElementById('dots');
+
+			SLIDES.forEach((html, i) => {
+				const div = document.createElement('div');
+				div.className = 'slide' + (i === 0 ? ' on' : '');
+				div.innerHTML = html + '<div class="slide-num">' + (i + 1).toString().padStart(2, '0') + ' / 31</div>';
+				div.dataset.index = i;
+				deck.appendChild(div);
+				const dot = document.createElement('div');
+				dot.className = 'dot' + (i === 0 ? ' on' : '');
+				dot.onclick = () => go(i);
+				dots.appendChild(dot);
+			});
+
+			var _dir=1;function go(i){if(i>current)_dir=1;else if(i<current)_dir=-1;var el=deck.children[i];if(_dir>0){el.style.transform="translateX(60px) scale(.94)";setTimeout(function(){el.style.transform=""},50)}else{el.style.transform="translateX(-60px) scale(.94)";setTimeout(function(){el.style.transform=""},50)}
+				if (i < 0 || i >= SLIDES.length) return;
+				deck.children[current].classList.remove('on');
+				dots.children[current].classList.remove('on');
+				current = i;
+				deck.children[current].classList.add('on');
+				dots.children[current].classList.add('on')
+			}
+
+			document.addEventListener('keydown', e => {
+				if (e.key === 'ArrowRight' || e.key === 'ArrowDown') go(current + 1);
+				if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') go(current - 1)
+			});
+			let tx = 0;
+			document.addEventListener('touchstart', e => {
+				tx = e.touches[0].clientX
+			});
+			document.addEventListener('touchend', e => {
+				if (Math.abs(e.changedTouches[0].clientX - tx) > 50) go(e.changedTouches[0].clientX < tx ? current + 1 :
+					current - 1)
+			});
+			document.addEventListener('click', e => {
+				if (e.target.closest('.dot')) return;
+				const w = window.innerWidth;
+				if (e.clientX > w * .75) go(current + 1);
+				if (e.clientX < w * .25) go(current - 1)
+			});
+		
+// Particle BG
+(function(){var c=document.getElementById("bg-c"),x=c.getContext("2d"),w=innerWidth,h=innerHeight;c.width=w;c.height=h;var p=[];for(var i=0;i<50;i++)p.push({x:Math.random()*w,y:Math.random()*h,r:Math.random()*3+2,s:.3+Math.random()*.6,o:.08+Math.random()*.22});function d(){x.clearRect(0,0,w,h);for(var j=0;j<p.length;j++){var t=p[j];t.y-=t.s;if(t.y<-10){t.y=h+10;t.x=Math.random()*w}x.beginPath();x.arc(t.x,t.y,t.r,0,Math.PI*2);x.shadowBlur=10;x.shadowColor="rgba(255,107,53,0.4)";x.fillStyle="rgba(255,107,53,"+t.o+")";x.fill()}requestAnimationFrame(d)}d();addEventListener("resize",function(){w=innerWidth;h=innerHeight;c.width=w;c.height=h})})();
+// Progress
+try{var prog=document.getElementById("prog");var _go=go;go=function(i){_go(i);if(prog)prog.style.width=((i+1)/SLIDES.length*100)+"%"};if(prog)prog.style.width=(1/SLIDES.length*100)+"%"}catch(e){}
+</script>
+	</body>
+</html>

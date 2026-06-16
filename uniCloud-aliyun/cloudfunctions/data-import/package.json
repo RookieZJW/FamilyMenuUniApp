@@ -1,0 +1,6 @@
+{
+  "name": "data-import",
+  "version": "1.0.0",
+  "description": "一次性数据导入云函数——将种子数据灌入云数据库",
+  "main": "index.js"
+}

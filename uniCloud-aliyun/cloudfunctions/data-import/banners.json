@@ -1,0 +1,6 @@
+[
+  {"_id":"banner_001","image":"","title":"新鲜食材","subtitle":"产地直供，当日送达","emoji":"🥬","bgColor":"linear-gradient(135deg, #E8F5E9, #C8E6C9)","link_type":"page","link_url":"/pages/merchant/list","link_params":{"serviceType":1},"sort_order":100,"status":1,"create_time":"2026-01-01T08:00:00.000Z"},
+  {"_id":"banner_002","image":"","title":"名厨上门","subtitle":"星级体验，味蕾盛宴","emoji":"👨‍🍳","bgColor":"linear-gradient(135deg, #FFF3E0, #FFE0B2)","link_type":"page","link_url":"/pages/merchant/list","link_params":{"serviceType":3},"sort_order":200,"status":1,"create_time":"2026-01-01T08:00:00.000Z"},
+  {"_id":"banner_003","image":"","title":"家庭共享","subtitle":"一起点餐，欢乐加倍","emoji":"👨‍👩‍👧‍👦","bgColor":"linear-gradient(135deg, #E3F2FD, #BBDEFB)","link_type":"tab","link_url":"/pages/family/index","link_params":{},"sort_order":300,"status":1,"create_time":"2026-01-01T08:00:00.000Z"},
+  {"_id":"banner_004","image":"","title":"新人专享","subtitle":"首单立减10元","emoji":"🎉","bgColor":"linear-gradient(135deg, #FFF8E1, #FFECB3)","link_type":"page","link_url":"/pages/index/index","link_params":{},"sort_order":400,"status":1,"create_time":"2026-06-01T08:00:00.000Z"}
+]

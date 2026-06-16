@@ -1,0 +1,4 @@
+[
+  {"_id":"family_001","name":"小明一家人","creator_id":"user_demo_001","member_count":3,"create_time":"2026-02-01T08:00:00.000Z","update_time":"2026-06-01T08:00:00.000Z"},
+  {"_id":"family_002","name":"美食之家","creator_id":"user_demo_004","member_count":2,"create_time":"2026-03-15T10:00:00.000Z","update_time":"2026-06-01T08:00:00.000Z"}
+]

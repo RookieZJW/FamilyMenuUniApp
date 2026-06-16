@@ -1,0 +1,10 @@
+[
+  {"_id":"review_001","order_id":"order_demo_001","merchant_id":"merchant_001","user_id":"user_demo_001","rating":5,"content":"水煮鱼非常好吃，麻辣味足，鱼肉嫩滑！","images":"","merchant_reply":"感谢您的认可，欢迎再次光临！","is_anonymous":false,"create_time":"2026-03-15T12:00:00.000Z"},
+  {"_id":"review_002","order_id":"order_demo_002","merchant_id":"merchant_002","user_id":"user_demo_001","rating":4,"content":"虾饺很好吃，皮薄虾肉饱满，蜜汁叉烧稍甜了点","images":"","merchant_reply":"谢谢反馈，我们会调整甜度","is_anonymous":false,"create_time":"2026-04-20T19:00:00.000Z"},
+  {"_id":"review_003","order_id":"order_demo_003","merchant_id":"merchant_004","user_id":"user_demo_002","rating":5,"content":"食材非常新鲜，青菜水灵灵的，配送也很快","images":"","merchant_reply":"","is_anonymous":false,"create_time":"2026-05-10T10:00:00.000Z"},
+  {"_id":"review_004","order_id":"order_demo_004","merchant_id":"merchant_005","user_id":"user_demo_004","rating":5,"content":"请了私厨做家宴，大厨手艺很好，家人都很满意！","images":"","merchant_reply":"感谢您的信赖，期待再次为您服务","is_anonymous":false,"create_time":"2026-04-30T20:00:00.000Z"},
+  {"_id":"review_005","order_id":"order_demo_005","merchant_id":"merchant_008","user_id":"user_demo_005","rating":5,"content":"草莓蛋糕太漂亮了，奶油用的动物奶油很健康","images":"","merchant_reply":"谢谢！我们坚持使用最好的原料","is_anonymous":false,"create_time":"2026-06-01T15:00:00.000Z"},
+  {"_id":"review_006","order_id":"order_demo_006","merchant_id":"merchant_001","user_id":"user_demo_004","rating":5,"content":"麻婆豆腐超级下饭，一个人吃了两碗米饭","images":"","merchant_reply":"","is_anonymous":true,"create_time":"2026-05-20T12:00:00.000Z"},
+  {"_id":"review_007","order_id":"order_demo_007","merchant_id":"merchant_010","user_id":"user_demo_001","rating":4,"content":"烤肉很香，自己在家烤很方便，就是份量有点少","images":"","merchant_reply":"感谢建议，我们会增加份量","is_anonymous":false,"create_time":"2026-06-05T19:00:00.000Z"},
+  {"_id":"review_008","order_id":"order_demo_008","merchant_id":"merchant_011","user_id":"user_demo_003","rating":5,"content":"兰州拉面面条很筋道，汤也很好喝","images":"","merchant_reply":"","is_anonymous":false,"create_time":"2026-05-25T08:00:00.000Z"}
+]

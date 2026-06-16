@@ -1,0 +1,7 @@
+[
+  {"_id":"addr_001","user_id":"user_demo_001","name":"张先生","phone":"13800138000","province":"广东省","city":"广州市","district":"天河区","detail":"体育西路123号天河城大厦18楼","latitude":23.1291,"longitude":113.3215,"is_default":true,"create_time":"2026-01-15T08:00:00.000Z","update_time":"2026-06-01T08:00:00.000Z"},
+  {"_id":"addr_002","user_id":"user_demo_001","name":"张先生","phone":"13800138000","province":"广东省","city":"广州市","district":"番禺区","detail":"大学城外环西路100号","latitude":23.0489,"longitude":113.3824,"is_default":false,"create_time":"2026-02-01T08:00:00.000Z","update_time":"2026-06-01T08:00:00.000Z"},
+  {"_id":"addr_003","user_id":"user_demo_002","name":"李女士","phone":"13800138001","province":"广东省","city":"广州市","district":"天河区","detail":"体育西路123号天河城大厦18楼","latitude":23.1291,"longitude":113.3215,"is_default":true,"create_time":"2026-02-10T08:00:00.000Z","update_time":"2026-06-01T08:00:00.000Z"},
+  {"_id":"addr_004","user_id":"user_demo_004","name":"王先生","phone":"13900139000","province":"广东省","city":"深圳市","district":"南山区","detail":"科技园南路88号腾讯大厦","latitude":22.5431,"longitude":113.9532,"is_default":true,"create_time":"2026-03-15T08:00:00.000Z","update_time":"2026-06-01T08:00:00.000Z"},
+  {"_id":"addr_005","user_id":"user_demo_005","name":"赵女士","phone":"13900139001","province":"广东省","city":"深圳市","district":"福田区","detail":"深南中路2028号","latitude":22.5408,"longitude":114.0611,"is_default":true,"create_time":"2026-04-01T08:00:00.000Z","update_time":"2026-06-01T08:00:00.000Z"}
+]

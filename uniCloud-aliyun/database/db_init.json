@@ -1,0 +1,123 @@
+{
+  "collections": [
+    {
+      "name": "users",
+      "description": "用户表",
+      "indexes": [
+        {"field": "phone", "unique": true},
+        {"field": "current_family_id"}
+      ]
+    },
+    {
+      "name": "families",
+      "description": "家庭表",
+      "indexes": [
+        {"field": "creator_id"}
+      ]
+    },
+    {
+      "name": "family_members",
+      "description": "家庭成员表",
+      "indexes": [
+        {"field": "family_id"},
+        {"field": "user_id"},
+        {"field": ["family_id", "user_id"], "unique": true}
+      ]
+    },
+    {
+      "name": "invite_codes",
+      "description": "邀请码表",
+      "indexes": [
+        {"field": "code", "unique": true}
+      ]
+    },
+    {
+      "name": "merchants",
+      "description": "商家表",
+      "indexes": [
+        {"field": "cuisine_type"},
+        {"field": "status"}
+      ]
+    },
+    {
+      "name": "dish_categories",
+      "description": "菜品分类表",
+      "indexes": [
+        {"field": "merchant_id"}
+      ]
+    },
+    {
+      "name": "dishes",
+      "description": "菜品表",
+      "indexes": [
+        {"field": "merchant_id"},
+        {"field": "category_id"},
+        {"field": "status"}
+      ]
+    },
+    {
+      "name": "addresses",
+      "description": "收货地址表",
+      "indexes": [
+        {"field": "user_id"}
+      ]
+    },
+    {
+      "name": "carts",
+      "description": "购物车表",
+      "indexes": [
+        {"field": "user_id"},
+        {"field": ["user_id", "dish_id"], "unique": true}
+      ]
+    },
+    {
+      "name": "orders",
+      "description": "订单表",
+      "indexes": [
+        {"field": "user_id"},
+        {"field": "family_id"},
+        {"field": "order_no", "unique": true},
+        {"field": "status"},
+        {"field": "merchant_id"}
+      ]
+    },
+    {
+      "name": "order_items",
+      "description": "订单项表",
+      "indexes": [
+        {"field": "order_id"}
+      ]
+    },
+    {
+      "name": "payments",
+      "description": "支付记录表",
+      "indexes": [
+        {"field": "order_id"}
+      ]
+    },
+    {
+      "name": "reviews",
+      "description": "评价表",
+      "indexes": [
+        {"field": "merchant_id"},
+        {"field": "order_id"},
+        {"field": "user_id"}
+      ]
+    },
+    {
+      "name": "notifications",
+      "description": "通知表",
+      "indexes": [
+        {"field": "user_id"},
+        {"field": "is_read"}
+      ]
+    },
+    {
+      "name": "banners",
+      "description": "轮播图广告表",
+      "indexes": [
+        {"field": "status"}
+      ]
+    }
+  ]
+}

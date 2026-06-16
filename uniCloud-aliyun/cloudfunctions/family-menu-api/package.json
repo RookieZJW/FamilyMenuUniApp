@@ -1,0 +1,9 @@
+{
+  "name": "family-menu-api",
+  "version": "1.0.0",
+  "description": "家庭菜单统一API云函数",
+  "main": "index.js",
+  "extensions": {
+    "uni-cloud-jql": {}
+  }
+}

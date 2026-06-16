@@ -1,0 +1,62 @@
+[
+  {
+    "_id": "user_demo_001",
+    "phone": "13800138000",
+    "password_hash": "12cec2a3195edd2642ba302fb1e22fc33c4e9a9c6a1e3816d166a4f708d23fb8",
+    "nickname": "小明爸爸",
+    "avatar": "",
+    "role": "normal",
+    "current_family_id": "family_001",
+    "last_login_time": "2026-06-10T10:00:00.000Z",
+    "create_time": "2026-01-01T08:00:00.000Z",
+    "update_time": "2026-06-10T10:00:00.000Z"
+  },
+  {
+    "_id": "user_demo_002",
+    "phone": "13800138001",
+    "password_hash": "12cec2a3195edd2642ba302fb1e22fc33c4e9a9c6a1e3816d166a4f708d23fb8",
+    "nickname": "小明妈妈",
+    "avatar": "",
+    "role": "normal",
+    "current_family_id": "family_001",
+    "last_login_time": "2026-06-09T18:30:00.000Z",
+    "create_time": "2026-01-15T09:00:00.000Z",
+    "update_time": "2026-06-09T18:30:00.000Z"
+  },
+  {
+    "_id": "user_demo_003",
+    "phone": "13800138002",
+    "password_hash": "12cec2a3195edd2642ba302fb1e22fc33c4e9a9c6a1e3816d166a4f708d23fb8",
+    "nickname": "小明",
+    "avatar": "",
+    "role": "normal",
+    "current_family_id": "family_001",
+    "last_login_time": "2026-06-10T07:00:00.000Z",
+    "create_time": "2026-02-01T10:00:00.000Z",
+    "update_time": "2026-06-10T07:00:00.000Z"
+  },
+  {
+    "_id": "user_demo_004",
+    "phone": "13900139000",
+    "password_hash": "12cec2a3195edd2642ba302fb1e22fc33c4e9a9c6a1e3816d166a4f708d23fb8",
+    "nickname": "美食达人小王",
+    "avatar": "",
+    "role": "normal",
+    "current_family_id": "family_002",
+    "last_login_time": "2026-06-09T20:00:00.000Z",
+    "create_time": "2026-02-15T08:00:00.000Z",
+    "update_time": "2026-06-09T20:00:00.000Z"
+  },
+  {
+    "_id": "user_demo_005",
+    "phone": "13900139001",
+    "password_hash": "12cec2a3195edd2642ba302fb1e22fc33c4e9a9c6a1e3816d166a4f708d23fb8",
+    "nickname": "烹饪爱好者",
+    "avatar": "",
+    "role": "normal",
+    "current_family_id": "family_002",
+    "last_login_time": "2026-06-08T19:00:00.000Z",
+    "create_time": "2026-03-01T10:00:00.000Z",
+    "update_time": "2026-06-08T19:00:00.000Z"
+  }
+]

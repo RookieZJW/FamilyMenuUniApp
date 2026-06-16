@@ -1,0 +1,21 @@
+{
+  "name": "family-menu-app",
+  "version": "1.0.0",
+  "description": "家庭菜单 - 一站式家庭餐饮服务平台",
+  "main": "main.js",
+  "scripts": {
+    "dev:h5": "node scripts/dev-server.js",
+    "build:h5": "node scripts/build.js",
+    "dev:mp-weixin": "echo '请在 HBuilderX 中：运行 → 运行到小程序模拟器 → 微信开发者工具'",
+    "build:mp-weixin": "echo '请在 HBuilderX 中：发行 → 小程序-微信'"
+  },
+  "dependencies": {
+    "vue": "^3.4.0",
+    "vuex": "^4.1.0"
+  },
+  "devDependencies": {
+    "docx": "^9.7.1",
+    "pptxgenjs": "^4.0.1",
+    "sharp": "^0.34.5"
+  }
+}
